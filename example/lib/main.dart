@@ -1,6 +1,4 @@
 import 'dart:io';
-import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -17,10 +15,10 @@ class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
-  _MyAppState createState() => _MyAppState();
+  MyAppState createState() => MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class MyAppState extends State<MyApp> {
   String? inputPath;
   String outputName = "output.mp3";
   bool working = false;
@@ -84,12 +82,16 @@ class _MyAppState extends State<MyApp> {
       }
       sink.add(await encoder.flush());
     } catch (e) {
+      if (!mounted) {
+        return;
+      }
       showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-                title: const Text("Error"),
-                content: Text(e.toString()),
-              ));
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text("Error"),
+          content: Text(e.toString()),
+        ),
+      );
     } finally {
       encoder?.close();
       sink?.close();
