@@ -61,11 +61,10 @@ android {
 
     defaultConfig {
         minSdk = 21
-//        externalNativeBuild {
-//            cmake {
-//                path "../src/CMakeLists.txt"
-//                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
-//            }
-//        }
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
     }
 }
