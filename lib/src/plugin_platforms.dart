@@ -7,11 +7,13 @@ class FlutterLamePluginDarwin {
   }
 }
 
-const String _libName = "flutter_lame";
-
 class _DarwinLameLoader extends LameLibraryLoader {
   @override
   ffi.DynamicLibrary load() {
-    return ffi.DynamicLibrary.open('$_libName.framework/$_libName');
+    // On iOS and macOS the LAME sources are linked into the application, so the
+    // symbols are already in the running process. Looking them up there works
+    // under both CocoaPods and Swift Package Manager, whereas opening
+    // `flutter_lame.framework/flutter_lame` by path only works for the pod.
+    return ffi.DynamicLibrary.process();
   }
 }

@@ -7,3 +7,9 @@ project(flutter_lame_library VERSION 0.0.1 LANGUAGES C)
 
 add_subdirectory(lame)
 target_compile_definitions(mp3lame PUBLIC DART_SHARED_LIB)
+
+if (ANDROID)
+  # Android 15+ may run with 16 KB memory pages. The default 4 KB max page size
+  # would make libmp3lame.so unloadable there, so link it 16 KB aligned.
+  target_link_options(mp3lame PRIVATE "-Wl,-z,max-page-size=16384")
+endif()

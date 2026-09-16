@@ -61,5 +61,14 @@ android {
 
     defaultConfig {
         minSdk = 21
+
+        // Android 15+ devices can use 16 KB memory pages, and Play requires
+        // 16 KB aligned native libraries. Build the bundled libmp3lame with
+        // flexible page size support so it loads on those devices.
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
     }
 }

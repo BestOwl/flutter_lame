@@ -1,3 +1,9 @@
+## 1.1.0
+
+* Swift Package Manager support for iOS and macOS. The Apple loader now resolves LAME symbols with `DynamicLibrary.process()`, which works under both CocoaPods and Swift Package Manager.
+* Android: build `libmp3lame.so` 16 KB page aligned for Android 15+ devices.
+* Vendor the LAME sources instead of using a git submodule, since pub does not fetch submodules for git dependencies.
+
 ## 1.0.0
 
 - Initial release.
